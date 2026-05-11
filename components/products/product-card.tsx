@@ -22,10 +22,11 @@ export function ProductCard({ product, className }: ProductCardProps) {
     : 0
 
   return (
-    <div className={cn('group relative', className)}>
-      {/* Image */}
-      <Link href={`/products/${product.slug}`} className="block">
-        <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-muted">
+    <div className={cn('group', className)}>
+      {/* Image Container */}
+      <div className="relative">
+        <Link href={`/products/${product.slug}`} className="block">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-muted">
           <Image
             src={product.images[0]}
             alt={product.name}
@@ -65,20 +66,22 @@ export function ProductCard({ product, className }: ProductCardProps) {
             <Heart className={cn('h-4 w-4', isWishlisted && 'fill-current')} />
           </Button>
 
-          {/* Quick shop - shows on hover */}
-          <div className="absolute inset-x-3 bottom-3 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-            <Button
-              asChild
-              className="w-full"
-              size="sm"
-            >
-              <Link href={`/products/${product.slug}`}>
-                Quick Shop
-              </Link>
-            </Button>
           </div>
+        </Link>
+
+        {/* Quick shop - shows on hover */}
+        <div className="absolute inset-x-3 bottom-3 z-10 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+          <Button
+            asChild
+            className="w-full"
+            size="sm"
+          >
+            <Link href={`/products/${product.slug}`}>
+              Quick Shop
+            </Link>
+          </Button>
         </div>
-      </Link>
+      </div>
 
       {/* Product Info */}
       <div className="mt-3">
